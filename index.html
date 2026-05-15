@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html>
+<body style="background:#0f172a;color:white;font-family:sans-serif;padding:20px">
+<h1 style="color:#38bdf8;text-align:center">Meus Objetivos</h1>
+<div id="a"></div>
+<script>
+var o=[
+{n:"Aprender Coreano 🇰🇷",d:"2027-06-01"},
+{n:"Viajar ✈️",d:"2026-12-20"},
+{n:"Tirar a CNH 🚗",d:"2026-09-30"}
+];
+function t(){
+var h="";
+for(i=0;i<o.length;i++){
+var f=new Date(o[i].d)-new Date();
+if(f<0){h+="<div style='background:#1e293b;margin:10px;padding:15px;border-left:4px solid #4ade80'><b>"+o[i].n+"</b><br>Concluído! ✅</div>"}else{
+var d=Math.floor(f/864e5),hh=Math.floor(f%864e5/36e5),m=Math.floor(f%36e5/6e4),s=Math.floor(f%6e4/1e3);
+h+="<div style='background:#1e293b;margin:10px;padding:15px;border-left:4px solid #38bdf8'><b style='color:#38bdf8'>"+o[i].n+"</b><br><span style='color:#facc15;font-size:20px'>"+d+"d "+hh+"h "+m+"m "+s+"s</span></div>"}}
+document.getElementById("a").innerHTML=h}
+setInterval(t,1000);t();
+</script>
+</body>
+</html>
